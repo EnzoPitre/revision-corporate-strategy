@@ -149,6 +149,7 @@ table.t td{padding:8px 6px;border-top:1px solid var(--line);text-align:center}
         <button class="btn btn-ghost" onclick="openThread()" data-t="thread"></button>
       </div>
     </div>
+    <div class="card" id="formatBox" style="margin-top:12px"></div>
     <div class="sec"><h2 data-t="partsTitle"></h2><small data-t="partsSub"></small></div>
     <div class="grid2" id="homeParts"></div>
     <div class="sec"><h2 data-t="toolsTitle"></h2><small data-t="toolsSub"></small></div>
@@ -1132,6 +1133,62 @@ const UI = {
  }
 };
 
+/* ============ ORAL FORMAT + 5-MIN SPEAKING PLANS ============ */
+const PLAN = {
+ fr: {
+  1: [[`Orateur 1`,`Slides 2-3`,`Le marché : 4,7 Md€ (+7,1 %), kidultes 33 %, licences 30 %, et les 6 enjeux (natalité, saisonnalité, marketplaces, régulation).`],
+      [`Orateur 2`,`Slides 4-5`,`Pourquoi usage principal × profil utilisateur, les 6 DAS et la règle d'allocation pour classer un produit ambigu.`],
+      [`Orateur 3`,`Slides 8-10`,`Les FCS par DAS et surtout les liens entre eux : les 3 cercles (licence-volume, sécurité-confiance, innovation-saisonnalité).`],
+      [`Orateur 4`,`Slides 11-13`,`Matrice BCG 80 : volume (2), spécialisation (1, 6), fragmentation (3, 5), impasse (4). Conclusion : PME française = spécialisation.`]],
+  2: [[`Orateur 1`,`Slides 2-3`,`Le périmètre (jouets neufs, distributeurs) et la synthèse des 5 forces : rivalité, entrants, fournisseurs forts, clients et substituts moyens.`],
+      [`Orateur 2`,`Slides 4-7`,`Les preuves : top 3 ≈41 %, barrières à l'entrée et contournements, LEGO et licences, seconde main 378 M€.`],
+      [`Orateur 3`,`Slides 8-11`,`Les concurrents : JouéClub 15,6 %, King Jouet 13,7 %, Leclerc ≈12 %, Smyths, plateformes, magasins de marques.`],
+      [`Orateur 4`,`Slides 12-17`,`Les 7 groupes stratégiques (2 cartes, 4 variables), la différence clé (groupes 1-4 vs 5-7) et les 4 leçons.`]],
+  3: [[`Orateur 1`,`Slides 2-3`,`La formule DuPont (marge × rotation × levier) et le choix de Smyths et Recreaclub, pourquoi pas JouéClub (EPSE).`],
+      [`Orateur 2`,`Slides 4-5`,`Les données et le tableau FY2024 : KJ ROE 8,6 % vs Smyths 8,1 %, avec des routes différentes.`],
+      [`Orateur 3`,`Slides 6-7`,`Les 3 leviers : Smyths gagne par l'efficacité (rotation 2,93), King Jouet par le levier (6,4, crédit fournisseurs).`],
+      [`Orateur 4`,`Slides 8-10`,`LGR (pertes, capitaux propres négatifs), l'évolution de KJ 2023-2025, les recommandations et les 4 limites.`]],
+  4: [[`Orateur 1`,`Slides 2-4`,`Démarche RBV/VRIO, l'histoire de King Jouet (1875 à KingDultes) et la chaîne de valeur.`],
+      [`Orateur 2`,`Slides 5-6`,`6 ressources et leur test VRIO : réseau dense = durable, finances = désavantage, le reste en parité ou temporaire.`],
+      [`Orateur 3`,`Slides 7-8`,`5 compétences et la synthèse : réseau hybride et gouvernance familiale = durables ; innovation et acquisitions = temporaires.`],
+      [`Orateur 4`,`Slides 9-10`,`Pourquoi ça marche (combinaison difficile à copier), les 6 limites et Protect / Renew / Fix.`]]
+ },
+ en: {
+  1: [[`Speaker 1`,`Slides 2-3`,`The market: €4.7bn (+7.1%), kidults 33%, licences 30%, and the 6 challenges (birth rate, seasonality, marketplaces, regulation).`],
+      [`Speaker 2`,`Slides 4-5`,`Why main use × user profile, the 6 SBUs and the allocation rule to classify an ambiguous product.`],
+      [`Speaker 3`,`Slides 8-10`,`KSFs per SBU and above all the links between them: the 3 circles (licence-volume, safety-trust, innovation-seasonality).`],
+      [`Speaker 4`,`Slides 11-13`,`BCG 80 matrix: volume (2), specialisation (1, 6), fragmented (3, 5), stalemate (4). Conclusion: French SME = specialisation.`]],
+  2: [[`Speaker 1`,`Slides 2-3`,`Scope (new toys, retailers) and the five forces overview: rivalry, entrants, suppliers high; buyers and substitutes medium.`],
+      [`Speaker 2`,`Slides 4-7`,`The evidence: top 3 ≈41%, entry barriers and how they are bypassed, LEGO and licences, second-hand €378m.`],
+      [`Speaker 3`,`Slides 8-11`,`Competitors: JouéClub 15.6%, King Jouet 13.7%, Leclerc ≈12%, Smyths, platforms, brand stores.`],
+      [`Speaker 4`,`Slides 12-17`,`The 7 strategic groups (2 maps, 4 variables), the key difference (groups 1-4 vs 5-7) and the 4 lessons.`]],
+  3: [[`Speaker 1`,`Slides 2-3`,`The DuPont formula (margin × turnover × leverage) and why Smyths and Recreaclub, not JouéClub (EPSE).`],
+      [`Speaker 2`,`Slides 4-5`,`The data and the FY2024 table: KJ ROE 8.6% vs Smyths 8.1%, reached by different routes.`],
+      [`Speaker 3`,`Slides 6-7`,`The 3 levers: Smyths wins through efficiency (turnover 2.93), King Jouet through leverage (6.4, supplier credit).`],
+      [`Speaker 4`,`Slides 8-10`,`LGR (losses, negative equity), KJ's 2023-2025 trend, recommendations and the 4 limits.`]],
+  4: [[`Speaker 1`,`Slides 2-4`,`RBV/VRIO approach, King Jouet's history (1875 to KingDultes) and the value chain.`],
+      [`Speaker 2`,`Slides 5-6`,`6 resources and their VRIO test: dense network = sustained, finance = disadvantage, the rest parity or temporary.`],
+      [`Speaker 3`,`Slides 7-8`,`5 competences and the summary: hybrid network and family governance = sustained; innovation and acquisitions = temporary.`],
+      [`Speaker 4`,`Slides 9-10`,`Why it works (a combination hard to copy), the 6 limits and Protect / Renew / Fix.`]]
+ }
+};
+Object.assign(UI.fr, {
+  heroText:`Mardi 1er déc. : 5 min de présentation d'une partie (tirée par Anne, tout le monde parle), puis 10 min de questions sur plusieurs cases. Ici : chaque slide, les phrases en anglais, les questions probables, un quiz et des cartes.`,
+  fmtTitle:`Format de l'oral (consignes d'Anne)`,
+  fmt:[`<b>Mardi 1er déc., 16h15 à 19h30</b> : tout le groupe présent pendant toute la séance.`,`<b>Présentation, 5 min</b> : la partie est annoncée sur place. Anne regarde : l'essentiel extrait, un message clair et engagé, un bon usage des slides, <b>chaque membre parle</b> et chacun reste attentif quand un autre parle.`,`<b>Questions, 10 min</b> : sur <b>plusieurs cases</b> et sur les concepts du cours. N'importe quelle question peut viser n'importe quel membre. Il faut donc que les 4 maîtrisent les 4 parties.`],
+  planTitle:`Plan des 5 minutes à 4 voix`, planHint:`≈75 s par orateur · à répartir entre vous`, planTip:`Passez la parole avec une phrase de transition, regardez le jury, finissez par un message en une phrase.`,
+  step1:`Étape 1 · Présente la partie en 5 minutes`, step2:`Étape 2 · Questions du jury (10 min, plusieurs cases) →`,
+  answer45:`Répondre à voix haute (90 s)`, toSpeaker:n=>`Question pour l'orateur ${n}`, startTimer:`Lancer le chrono (5 min)`
+});
+Object.assign(UI.en, {
+  heroText:`Tuesday 1 Dec: 5 min presenting one part (announced by Anne, everyone speaks), then 10 min of questions on several cases. Here: every slide, sentences to say, likely questions, a quiz and flashcards.`,
+  fmtTitle:`Oral format (Anne's brief)`,
+  fmt:[`<b>Tuesday 1 Dec, 16:15 to 19:30</b>: the whole group must attend the full session.`,`<b>Presentation, 5 min</b>: the part is announced in class. Anne looks for: the essentials extracted, a clear and engaging message, good use of slides, <b>every member speaks</b>, and everyone looks supportive while others speak.`,`<b>Questions, 10 min</b>: on <b>several cases</b> and on course concepts. Any question can go to any member, so all 4 of you must master all 4 parts.`],
+  planTitle:`5-minute plan for 4 speakers`, planHint:`≈75 s per speaker · split it between you`, planTip:`Hand over with one transition sentence, look at the jury, end with a one-sentence takeaway.`,
+  step1:`Step 1 · Present the part in 5 minutes`, step2:`Step 2 · Jury questions (10 min, several cases) →`,
+  answer45:`Answer out loud (90 s)`, toSpeaker:n=>`Question for speaker ${n}`, startTimer:`Start the timer (5 min)`
+});
+
 </script>
 <script>
 /* ============ ÉTAT (localStorage protégé) ============ */
@@ -1190,7 +1247,12 @@ function progress(p){
 }
 
 /* ============ ACCUEIL ============ */
+function planHTML(p){
+  const rows = PLAN[LANG][p];
+  return `<div class="card"><b style="color:var(--navy)">${T(`planTitle`)}</b> <small style="color:var(--muted)">· ${T(`planHint`)}</small>${rows.map((x,k)=>`<div class="numrow" style="display:block"><span class="pill" style="background:${C(p)}">${x[0]}</span> <b>${x[1]}</b><div style="font-size:14px;margin-top:2px">${esc(x[2])}</div></div>`).join(``)}<div class="hint" style="font-size:13px;color:var(--muted);margin-top:8px">${T(`planTip`)}</div></div>`;
+}
 function renderHome(){
+  document.getElementById(`formatBox`).innerHTML = `<b style="color:var(--navy);font-family:Fraunces,Georgia,serif;font-size:18px">${T(`fmtTitle`)}</b><ul class="tips" style="margin:8px 0 0;padding-left:18px">${T(`fmt`).map(x=>`<li>${x}</li>`).join(``)}</ul>`;
   document.getElementById(`homeParts`).innerHTML = [1,2,3,4].map(p=>{
     const P = PARTS[p], g = progress(p);
     return `<button class="partcard" onclick="openPart(${p})">
@@ -1245,6 +1307,7 @@ function renderPart(){
     </div>
     <div class="card"><b style="color:var(--navy)">${T(`essential`)}</b><p class="lead" style="margin:6px 0 10px">${esc(X.essential)}</p>
       <div class="en"><b class="lbl">${T(`openingPitch`)}</b>${esc(P.pitchEN)}</div></div>`;
+  h += planHTML(curPart);
   h += visual(curPart);
   h += `<div class="sec"><h2>${T(`slideBySlide`)}</h2><small>${T(`tickHint`)}</small></div>`;
   h += P.slides.map((s,si)=>{
@@ -1362,8 +1425,8 @@ function startDraw(){
       <h2 style="font-size:34px;color:${P.color};margin:6px 0">${P.name}</h2>
       <div style="font-weight:600;color:var(--navy)">${esc(PT(drawP).title)}</div></div>
     <div class="card"><b style="color:var(--navy)">${T(`step1`)}</b>
-      <div class="timer" id="tm">1:00</div>
-      <div style="display:flex;gap:8px;justify-content:center"><button class="btn btn-navy" onclick="runTimer(60)">${T(`startTimer`)}</button><button class="btn btn-out" onclick="document.getElementById('pitchAns').style.display='block'">${T(`seePitch`)}</button></div>
+      <div class="timer" id="tm">5:00</div>
+      <div style="display:flex;gap:8px;justify-content:center"><button class="btn btn-navy" onclick="runTimer(300)">${T(`startTimer`)}</button><button class="btn btn-out" onclick="document.getElementById('pitchAns').style.display='block'">${T(`seePitch`)}</button></div>
       <div class="en" id="pitchAns" style="display:none;margin-top:10px"><b class="lbl">${T(`modelPitch`)}</b>${esc(P.pitchEN)}</div></div>
     <button class="btn btn-navy" style="width:100%;justify-content:center" onclick="drawQuestions()">${T(`step2`)}</button>
     <div style="text-align:center;margin-top:10px"><button class="mini" onclick="startDraw()">${T(`redraw`)}</button></div>`);
@@ -1376,8 +1439,12 @@ function runTimer(sec){
 }
 function drawQuestions(){
   if (drawTimer){ clearInterval(drawTimer); drawTimer=null; }
-  const pool = JURY.map((q,i)=>({q,i})).filter(x=>x.q.p===drawP);
-  drawQs = pool.sort(()=>Math.random()-.5).slice(0,5); drawIdx = 0; showDrawQ();
+  const sh = a => a.slice().sort(()=>Math.random()-.5);
+  const all = JURY.map((q,i)=>({q,i}));
+  const others = sh([1,2,3,4].filter(p=>p!==drawP)).slice(0,2);
+  const pick = (p,n) => sh(all.filter(x=>x.q.p===p)).slice(0,n);
+  drawQs = sh([...pick(drawP,3), ...pick(others[0],1), ...pick(others[1],1), ...pick(0,1)]);
+  const sp = sh([1,2,3,4]); drawQs.forEach((x,k)=>{ x.sp = sp[k%4]; }); drawIdx = 0; showDrawQ();
 }
 function showDrawQ(){
   if (drawIdx >= drawQs.length){
@@ -1386,10 +1453,10 @@ function showDrawQ(){
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn btn-navy" onclick="startDraw()">${T(`newDraw`)}</button><button class="btn btn-out" onclick="closeModal();openPart(${drawP})">${T(`revisePart`)(PARTS[drawP].name)}</button></div>`);
     return;
   }
-  const {q,i} = drawQs[drawIdx];
-  openModal(`<div style="font-size:13px;color:var(--muted);font-weight:700">${T(`qOf`)(PARTS[drawP].name, drawIdx+1, drawQs.length)}</div>
+  const {q,i,sp} = drawQs[drawIdx];
+  openModal(`<div style="font-size:13px;color:var(--muted);font-weight:700">${T(`qOf`)(q.p?`Part `+q.p:T(`global`), drawIdx+1, drawQs.length)} · ${T(`toSpeaker`)(sp)}</div>
     <h2 style="font-size:20px;margin-top:6px">${esc(q.q)}</h2>
-    <div class="card"><div class="timer" id="tm">0:45</div><div style="text-align:center"><button class="btn btn-navy" onclick="runTimer(45)">${T(`answer45`)}</button></div></div>
+    <div class="card"><div class="timer" id="tm">1:30</div><div style="text-align:center"><button class="btn btn-navy" onclick="runTimer(90)">${T(`answer45`)}</button></div></div>
     <div id="dAns" style="display:none"><div class="hint" style="font-size:13px;color:var(--muted);margin-bottom:6px">${T(`keyIdea`)}${esc(HINT(i))}</div><div class="en"><b class="lbl">${T(`modelAns`)}</b>${esc(q.a)}</div></div>
     <div class="qrow" style="justify-content:center">
       <button class="mini" onclick="document.getElementById('dAns').style.display='block'">${T(`seeAns`)}</button>
